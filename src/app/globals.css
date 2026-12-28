@@ -6,9 +6,9 @@
   --line: #3b2a5c;
   --foreground: #f3eefb;
   --muted: #b8accd;
-  /* The single accent colour. Text on top of it uses --background. */
+  /* The single accent colour. Text on top of it uses --background. Visitors can change it: see constants/accent.ts. */
   --accent: #b794ff;
-  --accent-hover: #cbb1ff;
+  --accent-hover: color-mix(in oklab, var(--accent) 75%, white);
 }
 
 @theme inline {
@@ -59,9 +59,8 @@ section[id] {
   scroll-margin-top: 4rem;
 }
 
-/* Keeps a link clear of the sticky header when it gets keyboard focus. */
-main a,
-footer a {
+/* Keeps a control clear of the sticky header when it gets keyboard focus. */
+:is(main, footer) :is(a, button, input) {
   scroll-margin-top: 5rem;
 }
 
@@ -71,9 +70,12 @@ html body {
   color: var(--foreground);
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+/* In the base layer so that a component can draw its own focus ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
 ::selection {

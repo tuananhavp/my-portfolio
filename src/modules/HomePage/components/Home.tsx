@@ -1,6 +1,7 @@
 import React from "react";
-import Image from "next/image";
 import { FaArrowRight, FaDownload } from "react-icons/fa";
+import AccentPicker from "@/components/AccentPicker";
+import AvatarCard from "@/components/AvatarCard";
 import ButtonLink from "@/components/ButtonLink";
 import IconNavigation from "@/components/IconNavigation";
 import { Icon_Navigation, Owner_Name, Resume_Href } from "@/constants";
@@ -37,18 +38,11 @@ const Home = () => (
         </div>
       </div>
 
-      {/* The avatar's head rises above the panel; the outer box crops it at the panel's bottom edge. */}
-      <div className="relative mx-auto h-[26rem] w-full max-w-[22rem] overflow-hidden rounded-b-[2.5rem] sm:h-[32.5rem] sm:max-w-[27rem] lg:w-[27rem]">
-        <div className="absolute inset-x-0 bottom-0 top-14 rounded-[2.5rem] bg-accent sm:top-20" />
-        <Image
-          src="/avatar.png"
-          alt={`3D avatar of ${Owner_Name}`}
-          width={750}
-          height={1250}
-          priority
-          sizes="(min-width: 640px) 600px, 480px"
-          className="absolute left-1/2 top-[-3.25rem] w-[30rem] max-w-none -translate-x-1/2 sm:top-[-4rem] sm:w-[37.5rem]"
-        />
+      <div className="mx-auto w-full max-w-[22rem] sm:max-w-[27rem] lg:w-[27rem]">
+        <AvatarCard />
+        <div className="mt-4">
+          <AccentPicker />
+        </div>
       </div>
     </div>
   </section>

@@ -5,6 +5,10 @@ const variants = {
   secondary: "border border-line text-foreground hover:border-accent hover:text-accent",
 };
 
+/** The button look, for elements that are not links. */
+export const buttonClasses = (variant: keyof typeof variants) =>
+  `inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold transition duration-200 motion-safe:active:scale-95 ${variants[variant]}`;
+
 interface ButtonLinkProps extends React.ComponentProps<"a"> {
   variant?: keyof typeof variants;
 }
@@ -15,10 +19,7 @@ interface ButtonLinkProps extends React.ComponentProps<"a"> {
  * would be downloaded in advance.
  */
 const ButtonLink = ({ variant = "primary", className = "", children, ...props }: ButtonLinkProps) => (
-  <a
-    className={`inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold transition duration-200 active:scale-95 ${variants[variant]} ${className}`}
-    {...props}
-  >
+  <a className={`${buttonClasses(variant)} ${className}`} {...props}>
     {children}
   </a>
 );

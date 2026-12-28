@@ -1,6 +1,7 @@
 import React from "react";
 import { MdOutlineEmail } from "react-icons/md";
 import ButtonLink from "@/components/ButtonLink";
+import CopyEmailButton from "@/components/CopyEmailButton";
 import IconNavigation from "@/components/IconNavigation";
 import { Email, Icon_Navigation, Owner_Name } from "@/constants";
 
@@ -13,10 +14,13 @@ const Footer = () => (
         design. Have a project in mind? Reach out via email or connect with me on social media.
       </p>
 
-      <ButtonLink href={`mailto:${Email}`} className="mt-8 wrap-anywhere">
-        <MdOutlineEmail className="shrink-0 text-xl" aria-hidden="true" />
-        {Email}
-      </ButtonLink>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <ButtonLink href={`mailto:${Email}`} className="wrap-anywhere">
+          <MdOutlineEmail className="shrink-0 text-xl" aria-hidden="true" />
+          {Email}
+        </ButtonLink>
+        <CopyEmailButton />
+      </div>
 
       <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
         <p className="text-sm text-muted">

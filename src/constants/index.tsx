@@ -13,6 +13,14 @@ export const Github_Href = "https://github.com/tuananhavp";
 /** Put the CV in `public/` and set its path here (e.g. "/cv.pdf") to show the "Download CV" button. */
 export const Resume_Href: string | undefined = undefined;
 
+/** What the avatar says, one line per click. */
+export const Avatar_Lines: { text: string; link?: { label: string; href: string } }[] = [
+  { text: "Hi, I'm Tuấn Anh. Nice to meet you!" },
+  { text: "I build fast, accessible web apps with ReactJS and Next.js." },
+  { text: "I'm looking for a cross-functional team to join." },
+  { text: "Want to see what I've made?", link: { label: "See my projects", href: "#project" } },
+];
+
 export const Header_Navigation = [
   { name: "Home", href: "home" },
   { name: "About", href: "about" },
