@@ -1,5 +1,13 @@
+import { Variants } from "motion/react";
+
+/** Entrance used by every section below the hero. */
+export const reveal: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
 /**
- * When a section's entrance animation plays. Keep `amount` small: a section taller than the screen never has a large
- * share of itself in view, so it would stay invisible (e.g. on a phone held sideways).
+ * Plays the entrance once, when the section's top edge is 80px into the screen. Do not use `amount` (a share of the
+ * section's height): a section taller than the screen may never reach it and would stay invisible.
  */
-export const revealViewport = { once: true, amount: 0.1 };
+export const revealViewport = { once: true, margin: "0px 0px -80px 0px" };

@@ -1,74 +1,44 @@
-import { About_Info } from "@/constants";
-import Image from "next/image";
 import React from "react";
-import { motion, Variants } from "motion/react";
-import PersonalityCard from "@/components/PersonalityCard";
-import { revealViewport } from "@/constants/motion";
+import Image from "next/image";
+import Section from "@/components/Section";
+import { About_Info, Owner_Name } from "@/constants";
 
-const About = () => {
-  const variants: Variants = {
-    hidden: { opacity: 0, y: 75 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: "spring", bounce: 0.4, duration: 0.8 },
-    },
-  };
-  return (
-    <section id="about" className="min-h-screen mt-10">
-      <motion.div className="container mx-auto px-4" style={{}}>
-        <div className="flex flex-col text-center items-center xl:w-3/4 w-full mx-auto">
-          <h2 className="md:text-5xl lg:text-6xl text-3xl font-bold mb-6">About Me</h2>
-          <p className="lg:text-lg text-base text-gray-400 mb-8">
-            I&apos;m Ngo Tuan Anh, a passionate Front-End Developer with a focus on creating fast, accessible, and
-            responsive web applications.{" "}
-            <span className="md:inline hidden mt-4">
-              I specialize in using ReactJS and Next.js to build user-centered digital experiences. With a keen eye for
-              detail and a commitment to clean, maintainable code, I strive to deliver high-quality solutions that
-              enhance user experience.
-            </span>
+const About = () => (
+  <Section id="about" title="About me">
+    <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <Image
+        className="aspect-square w-full rounded-3xl object-cover object-top lg:aspect-[4/5] lg:object-left"
+        src="/personal-pic.jpg"
+        alt={`${Owner_Name} looking into a large aquarium`}
+        width={2326}
+        height={2560}
+        sizes="(min-width: 1152px) 420px, (min-width: 1024px) 38vw, 100vw"
+      />
+
+      <div>
+        <h3 className="text-2xl font-bold md:text-3xl">Precision in Code, Passion in Craft</h3>
+        <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted">
+          <p>
+            With a keen eye for detail and a commitment to clean, maintainable code, I strive to deliver high-quality
+            solutions that enhance user experience.
+          </p>
+          <p>
+            In my free time, I enjoy exploring new technologies, contributing to open-source projects, and sharing my
+            knowledge with the community.
           </p>
         </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView={"visible"}
-          variants={variants}
-          viewport={revealViewport}
-          className="lg:flex-row flex flex-col items-center justify-between lg:px-12 px-1"
-        >
-          <motion.div className="flex items-center relative overflow-hidden">
-            <Image className="object-cover z-10" src={"/avatar.png"} alt="Personal Avatar" width={400} height={500} />
-          </motion.div>
-          <motion.article className="lg:w-1/2 flex flex-col w-full mx-auto mt-8 md:mt-0 ">
-            <div className="flex flex-col items-start gap-8 mt-8 ">
-              <h2 className="md:text-2xl lg:text-3xl text-base font-bold mb-6">Precision in Code, Passion in Craft</h2>
-              <p className="lg:text-lg text-base text-gray-400">
-                I have a strong foundation in web development, with experience in building responsive and user-friendly
-                interfaces. I am always eager to learn new technologies and improve my skills.
-              </p>
-              <p className="lg:text-lg text-base text-gray-400">
-                In my free time, I enjoy exploring new technologies, contributing to open-source projects, and sharing
-                my knowledge with the community.
-              </p>
+        <dl className="mt-10 divide-y divide-line border-y border-line">
+          {About_Info.map((item) => (
+            <div key={item.title} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+              <dt className="font-semibold">{item.title}</dt>
+              <dd className="text-muted">{item.description}</dd>
             </div>
-            <div className="grid grid-cols-1 xl:grid-cols-2 xl:gap-3 gap-1 mt-8">
-              {About_Info.map((item) => {
-                return (
-                  <PersonalityCard
-                    key={`person-${item.title}`}
-                    title={item.title}
-                    description={item.description}
-                    icon={item.icon}
-                  />
-                );
-              })}
-            </div>
-          </motion.article>
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-};
+          ))}
+        </dl>
+      </div>
+    </div>
+  </Section>
+);
 
 export default About;

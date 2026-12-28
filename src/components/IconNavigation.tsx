@@ -6,31 +6,21 @@ interface IconNavigationProps {
     href: string;
     icon: React.ReactNode;
   };
-  className?: string;
-  iconClassName?: string;
-  showLabels?: boolean;
 }
 
-const IconNavigation = ({
-  item,
-  className = "flex space-x-6 items-center",
-  iconClassName = "md:text-2xl text-base",
-  showLabels = false,
-}: IconNavigationProps) => {
+const IconNavigation = ({ item }: IconNavigationProps) => {
+  // A mail link opens the mail app; giving it a new tab would leave an empty one behind.
+  const newTab = item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
   return (
-    <div className={className}>
-      <a
-        key={item.name}
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-white hover:text-gray-400 transition duration-300 flex items-center space-x-2"
-        aria-label={item.name}
-      >
-        <span className={iconClassName}>{item.icon}</span>
-        {showLabels && <span className="text-sm">{item.name}</span>}
-      </a>
-    </div>
+    <a
+      href={item.href}
+      aria-label={item.name}
+      className="flex size-11 items-center justify-center rounded-full text-2xl transition duration-200 hover:text-accent"
+      {...newTab}
+    >
+      {item.icon}
+    </a>
   );
 };
 

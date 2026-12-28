@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Preahvihear } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import HomePageLayout from "@/components/layout/HomePageLayout";
 
-const preahvihear = Preahvihear({
-  weight: "400",
-  variable: "--font-preahvihear",
-  subsets: ["latin"],
-});
-
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
 });
 
 export const metadata: Metadata = {
@@ -30,8 +24,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
-      <body className={`${preahvihear.variable} ${plusJakartaSans.variable} antialiased`}>
+    <html lang="en" className={plusJakartaSans.variable} data-scroll-behavior="smooth">
+      <head>
+        {/* Sections start hidden and are revealed by script. */}
+        <noscript>
+          <style>{"section > div { opacity: 1 !important; transform: none !important; }"}</style>
+        </noscript>
+      </head>
+      <body className="antialiased">
         <HomePageLayout>{children}</HomePageLayout>
       </body>
     </html>

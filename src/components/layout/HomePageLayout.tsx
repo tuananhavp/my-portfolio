@@ -11,9 +11,7 @@ const HomePageLayout = ({
   return (
     <MotionProvider>
       <Header />
-      <main className="flex flex-col mx-auto px-4 py-10 min-h-screen container font-[family-name:var(--font-preahvihear)] snap-y snap-mandatory scroll-smooth">
-        {children}
-      </main>
+      <main>{children}</main>
       <Footer />
     </MotionProvider>
   );

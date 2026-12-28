@@ -16,6 +16,10 @@ const Header = () => {
     const calculateActiveSection = () => {
       const sections = Header_Navigation.map((item) => document.getElementById(item.href)).filter(Boolean);
       if (sections.length === 0) return 0;
+
+      // The last section can be too short to ever reach the header, so the end of the page always belongs to it.
+      if (window.innerHeight + latest >= document.documentElement.scrollHeight - 2) return sections.length - 1;
+
       const headerHeight = 120;
 
       for (let i = 0; i < sections.length; i++) {
@@ -69,8 +73,8 @@ const Header = () => {
 
   return (
     <>
-      <header className="bg-[#1A0B2E] text-white font-[family-name:var(--font-plus-jakarta-sans)] sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-50 border-b border-line bg-background">
+        <div className="page-width flex h-16 items-center justify-between">
           <div className="text-lg font-bold">
             <Link href="/" className="flex items-center">
               <Image
@@ -82,16 +86,16 @@ const Header = () => {
               />
             </Link>
           </div>
-          <nav className="w-1/2">
-            <ul className="justify-around items-center md:flex hidden">
+          <nav aria-label="Main">
+            <ul className="hidden items-center gap-10 md:flex">
               {Header_Navigation.map((item, index) => (
-                <li key={`nav-${index}`} className="text-md">
+                <li key={`nav-${index}`}>
                   <a
                     href={`/#${item.href}`}
                     onClick={() => handleNavClick(index)}
-                    className={`hover:opacity-75 transition duration-300 before:content-[''] before:absolute before:inset-x-0 
-                    before:-bottom-1.5 before:w-0 before:h-1 before:bg-white before:duration-500 hover:before:w-full relative ${
-                      activeSection === index ? "before:w-full" : "before:w-0"
+                    aria-current={activeSection === index ? "true" : undefined}
+                    className={`relative py-2 font-medium transition duration-200 hover:text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
+                      activeSection === index ? "text-foreground after:scale-x-100" : "text-muted after:scale-x-0"
                     }`}
                   >
                     {item.name}
@@ -101,12 +105,12 @@ const Header = () => {
             </ul>
             <button
               type="button"
-              className="md:hidden flex items-center ml-auto cursor-pointer"
+              className="-mr-1.5 flex size-11 cursor-pointer items-center justify-center md:hidden"
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               aria-label="Open menu"
               aria-expanded={isSidebarOpen}
             >
-              <MenuIcon className="w-8 h-8 text-white" />
+              <MenuIcon className="size-8" />
             </button>
           </nav>
         </div>
