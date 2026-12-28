@@ -3,6 +3,7 @@ import React, { useRef } from "react";
 import { Projects_List } from "@/constants";
 import ProjectCard from "@/components/ProjectCard";
 import { motion, useScroll } from "framer-motion";
+import { revealViewport } from "@/constants/motion";
 
 const Projects = () => {
   const ref = useRef<HTMLElement>(null);
@@ -17,10 +18,10 @@ const Projects = () => {
         className="container mx-auto px-4"
         initial={{ opacity: 0, y: -50 }}
         whileInView={{ opacity: 1, y: 0, transition: { type: "spring", bounce: 0.4, duration: 0.8 } }}
-        viewport={{ amount: 0.6 }}
+        viewport={revealViewport}
       >
         <h2 className="md:text-5xl lg:text-6xl text-3xl font-bold mb-6 text-center">My Projects</h2>
-        <p className="lg:text-lg text-base text-gray-700 mb-12 text-center max-w-3xl mx-auto">
+        <p className="lg:text-lg text-base text-gray-400 mb-12 text-center max-w-3xl mx-auto">
           Here are some of the projects I have worked on. Each project showcases my skills in web development and my
           passion for creating user-friendly applications.
         </p>

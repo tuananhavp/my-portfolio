@@ -33,12 +33,12 @@ export const About_Info = [
   },
   {
     title: "Education",
-    description: "Bachelor's degree in Computer Science from XYZ University.",
+    description: "Bachelor's degree in Computer Science.",
     icon: <BiReceipt />,
   },
   {
     title: "Experience",
-    description: "Experience in front-end development with a focus on ReactJS",
+    description: "Experience in front-end development with a focus on ReactJS.",
     icon: <BiPaperclip />,
   },
 ];

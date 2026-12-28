@@ -42,26 +42,28 @@ const Header = () => {
     }
   });
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, index: number) => {
-    e.preventDefault();
+  // The browser follows the link itself, so keyboard focus moves along and it also works from the 404 page.
+  const handleNavClick = (index: number) => {
     setActiveSection(index);
     setIsSidebarOpen(false);
-
-    const element = document.getElementById(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
   };
 
   useEffect(() => {
-    if (isSidebarOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
+    if (!isSidebarOpen) return;
+
+    document.body.style.overflow = "hidden";
+
+    // The menu only exists below Tailwind's `md` breakpoint: close it when the screen grows past that (e.g. rotation),
+    // otherwise it would disappear while still blocking scroll.
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsSidebarOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
 
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
+      desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [isSidebarOpen]);
 
@@ -85,8 +87,8 @@ const Header = () => {
               {Header_Navigation.map((item, index) => (
                 <li key={`nav-${index}`} className="text-md">
                   <a
-                    href={`#${item.href}`}
-                    onClick={(e) => handleNavClick(e, item.href, index)}
+                    href={`/#${item.href}`}
+                    onClick={() => handleNavClick(index)}
                     className={`hover:opacity-75 transition duration-300 before:content-[''] before:absolute before:inset-x-0 
                     before:-bottom-1.5 before:w-0 before:h-1 before:bg-white before:duration-500 hover:before:w-full relative ${
                       activeSection === index ? "before:w-full" : "before:w-0"
@@ -97,12 +99,15 @@ const Header = () => {
                 </li>
               ))}
             </ul>
-            <div
-              className="md:hidden flex items-center justify-end cursor-pointer"
+            <button
+              type="button"
+              className="md:hidden flex items-center ml-auto cursor-pointer"
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              aria-label="Open menu"
+              aria-expanded={isSidebarOpen}
             >
               <MenuIcon className="w-8 h-8 text-white" />
-            </div>
+            </button>
           </nav>
         </div>
       </header>

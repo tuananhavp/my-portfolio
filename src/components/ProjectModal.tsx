@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Project } from "./ProjectCard";
 import { ProjectLink } from "./ProjectLink";
 import { IoClose } from "react-icons/io5";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 
 interface ProjectModalProps {
   project: Project;
@@ -12,7 +14,28 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
-  return (
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useDialogFocus(isOpen, onClose, dialogRef, closeButtonRef);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  // Rendered in <body>: inside the animated section, `fixed` would be relative to the section instead of the screen.
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => setIsMounted(true), []);
+  if (!isMounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -20,10 +43,14 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 bg-black/80  z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 font-[family-name:var(--font-preahvihear)]"
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
@@ -40,14 +67,18 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                 src={project.image}
                 alt={project.title}
                 className="w-full h-full object-cover transition-transform duration-10000 hover:scale-110"
-                layout="fill"
+                fill
+                sizes="(min-width: 768px) 768px, 100vw"
                 priority
               />
               <div className="absolute top-4 right-4">
                 <motion.button
+                  ref={closeButtonRef}
+                  type="button"
+                  aria-label="Close"
                   whileHover={{ scale: 1.1, backgroundColor: "rgba(0, 0, 0, 0.8)" }}
                   whileTap={{ scale: 0.9 }}
-                  className="bg-black/60 rounded-full p-2 transition-colors"
+                  className="bg-black/60 rounded-full p-2 transition-colors cursor-pointer"
                   onClick={onClose}
                 >
                   <IoClose className="h-6 w-6 text-white" />
@@ -61,7 +92,7 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.3 }}
               >
-                <h2 className="text-2xl font-bold text-white mb-3">{project.title}</h2>
+                <h2 id={titleId} className="text-2xl font-bold text-white mb-3">{project.title}</h2>
                 <p className="text-gray-300 mb-6">{project.description}</p>
               </motion.div>
 
@@ -126,6 +157,7 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

@@ -2,19 +2,23 @@
 import { Header_Navigation, Icon_Navigation } from "@/constants";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import React, { useRef } from "react";
+import React, { useCallback, useRef } from "react";
 import IconNavigation from "@/components/IconNavigation";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { IoMdClose } from "react-icons/io";
 
 interface SidebarProps {
   activeSection: number;
   isSidebarOpen: boolean;
   setIsSidebarOpen: (isOpen: boolean) => void;
-  handleNavClick: (e: React.MouseEvent<HTMLAnchorElement>, href: string, index: number) => void;
+  handleNavClick: (index: number) => void;
 }
 
 const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClick }: SidebarProps) => {
   const sidebarRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const closeSidebar = useCallback(() => setIsSidebarOpen(false), [setIsSidebarOpen]);
+  useDialogFocus(isSidebarOpen, closeSidebar, sidebarRef, closeButtonRef);
 
   return (
     <>
@@ -26,16 +30,19 @@ const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClic
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 bg-black z-40 md:hidden"
-            onClick={() => setIsSidebarOpen(false)}
+            onClick={closeSidebar}
           />
 
           <motion.div
             ref={sidebarRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 20 }}
-            className="fixed top-0 right-0 h-full w-64 bg-[#1A0B2E] z-50 shadow-xl md:hidden"
+            className="fixed top-0 right-0 h-full w-64 bg-[#1A0B2E] z-50 shadow-xl md:hidden flex flex-col overflow-y-auto overflow-x-hidden"
           >
             <div className="flex justify-between items-center p-4 border-b border-gray-700">
               <div className="flex items-center">
@@ -48,7 +55,13 @@ const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClic
                 />
                 <h2 className="text-xl font-bold text-white">Menu</h2>
               </div>
-              <button onClick={() => setIsSidebarOpen(false)} className="text-white hover:text-gray-300">
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeSidebar}
+                className="text-white hover:text-gray-300 cursor-pointer"
+                aria-label="Close menu"
+              >
                 <IoMdClose className="text-2xl" />
               </button>
             </div>
@@ -63,8 +76,8 @@ const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClic
                   className="px-4 py-3"
                 >
                   <a
-                    href={`#${item.href}`}
-                    onClick={(e) => handleNavClick(e, item.href, index)}
+                    href={`/#${item.href}`}
+                    onClick={() => handleNavClick(index)}
                     className={`block w-full text-lg ${
                       activeSection === index ? "text-white font-medium" : "text-gray-300 hover:text-white"
                     }`}
@@ -82,7 +95,7 @@ const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClic
               ))}
             </ul>
 
-            <div className="absolute bottom-8 left-0 right-0 px-4">
+            <div className="mt-auto px-4 pb-8">
               <div className="border-t border-gray-700 pt-4 flex justify-center space-x-4">
                 {Icon_Navigation.map((item) => (
                   <IconNavigation

@@ -2,6 +2,7 @@ import { Skills } from "@/constants";
 import Image from "next/image";
 import React from "react";
 import { motion, Variants } from "motion/react";
+import { revealViewport } from "@/constants/motion";
 
 const Skill = () => {
   const cardVariants: Variants = {
@@ -24,7 +25,7 @@ const Skill = () => {
       <motion.div
         initial="offscreen"
         whileInView="onscreen"
-        viewport={{ amount: 0.6 }}
+        viewport={revealViewport}
         className="container mx-auto px-4 flex lg:flex-row-reverse flex-col items-center justify-between "
       >
         <motion.div variants={cardVariants} className="flex items-center justify-center relative p-2">
@@ -46,9 +47,11 @@ const Skill = () => {
               return (
                 <div
                   key={skill.name}
+                  title={skill.name}
                   className="flex items-center gap-2 hover:shadow-md hover:shadow-white transition-shadow duration-500 py-4 px-2 cursor-pointer hover:bg-white/5 rounded-lg"
                 >
                   <span className="2xl:text-3xl text-xl text-blue-500">{skill.icon}</span>
+                  <span className="sr-only">{skill.name}</span>
                 </div>
               );
             })}

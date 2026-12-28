@@ -3,6 +3,7 @@ import Image from "next/image";
 import React from "react";
 import { motion, Variants } from "motion/react";
 import PersonalityCard from "@/components/PersonalityCard";
+import { revealViewport } from "@/constants/motion";
 
 const About = () => {
   const variants: Variants = {
@@ -18,13 +19,13 @@ const About = () => {
       <motion.div className="container mx-auto px-4" style={{}}>
         <div className="flex flex-col text-center items-center xl:w-3/4 w-full mx-auto">
           <h2 className="md:text-5xl lg:text-6xl text-3xl font-bold mb-6">About Me</h2>
-          <p className="lg:text-lg text-base text-gray-700 mb-8">
+          <p className="lg:text-lg text-base text-gray-400 mb-8">
             I&apos;m Ngo Tuan Anh, a passionate Front-End Developer with a focus on creating fast, accessible, and
-            responsive web applications.
+            responsive web applications.{" "}
             <span className="md:inline hidden mt-4">
               I specialize in using ReactJS and Next.js to build user-centered digital experiences. With a keen eye for
               detail and a commitment to clean, maintainable code, I strive to deliver high-quality solutions that
-              enhance user experience. responsive web applications. <br />
+              enhance user experience.
             </span>
           </p>
         </div>
@@ -33,7 +34,7 @@ const About = () => {
           initial="hidden"
           whileInView={"visible"}
           variants={variants}
-          viewport={{ amount: 0.3 }}
+          viewport={revealViewport}
           className="lg:flex-row flex flex-col items-center justify-between lg:px-12 px-1"
         >
           <motion.div className="flex items-center relative overflow-hidden">
@@ -42,11 +43,11 @@ const About = () => {
           <motion.article className="lg:w-1/2 flex flex-col w-full mx-auto mt-8 md:mt-0 ">
             <div className="flex flex-col items-start gap-8 mt-8 ">
               <h2 className="md:text-2xl lg:text-3xl text-base font-bold mb-6">Precision in Code, Passion in Craft</h2>
-              <p className="lg:text-lg text-base text-gray-700">
+              <p className="lg:text-lg text-base text-gray-400">
                 I have a strong foundation in web development, with experience in building responsive and user-friendly
                 interfaces. I am always eager to learn new technologies and improve my skills.
               </p>
-              <p className="lg:text-lg text-base text-gray-700">
+              <p className="lg:text-lg text-base text-gray-400">
                 In my free time, I enjoy exploring new technologies, contributing to open-source projects, and sharing
                 my knowledge with the community.
               </p>

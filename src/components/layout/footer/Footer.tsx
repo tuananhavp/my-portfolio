@@ -10,8 +10,9 @@ const Footer = () => {
           <div className="flex flex-col">
             <h2 className="md:text-2xl text-base font-bold mb-4">Connect with Me</h2>
             <p className="md:text-base text-xs mb-4">
-              I&apos;m seeking to join a cross-functional team passionate about improving lives through <br />{" "}
-              accessible, thoughtful design. Have a project in mind? Let&apos;s connect <br /> <br />
+              I&apos;m seeking to join a cross-functional team passionate about improving lives through{" "}
+              <br className="hidden md:block" />
+              accessible, thoughtful design. Have a project in mind? Let&apos;s connect. <br /> <br />
               Feel free to reach out via email or connect with me on social media. <br /> <br /> tuananhavp@gmail.com
             </p>
           </div>

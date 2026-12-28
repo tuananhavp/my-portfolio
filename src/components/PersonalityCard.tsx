@@ -15,7 +15,7 @@ const PersonalityCard = ({ title, description, icon }: PersonalityCardProps) => 
       <span className="2xl:text-2xl text-xl text-blue-400">{icon}</span>
       <div>
         <h3 className="2xl:text-lg text-base">{title}</h3>
-        <p className="text-gray-700">{description}</p>
+        <p className="text-gray-400">{description}</p>
       </div>
     </div>
   );
