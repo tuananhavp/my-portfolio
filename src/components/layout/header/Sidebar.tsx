@@ -1,5 +1,8 @@
 "use client";
+import { useLocale, useText } from "@/components/layout/LocaleProvider";
 import { Header_Navigation, Icon_Navigation } from "@/constants";
+import { Locale_Path } from "@/constants/locale";
+import { Page_Text } from "@/constants/text";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import React, { useCallback, useRef } from "react";
@@ -15,6 +18,8 @@ interface SidebarProps {
 }
 
 const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClick }: SidebarProps) => {
+  const t = useText();
+  const homePath = Locale_Path[useLocale()];
   const sidebarRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const closeSidebar = useCallback(() => setIsSidebarOpen(false), [setIsSidebarOpen]);
@@ -37,7 +42,7 @@ const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClic
             ref={sidebarRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Menu"
+            aria-label={t(Page_Text.menu)}
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -48,19 +53,19 @@ const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClic
               <div className="flex items-center">
                 <Image
                   src="/logo-dark.svg"
-                  alt="Personal Logo for NTA"
+                  alt={t(Page_Text.logo)}
                   height={40}
                   width={40}
                   className="inline-block mr-2"
                 />
-                <h2 className="text-xl font-bold">Menu</h2>
+                <h2 className="text-xl font-bold">{t(Page_Text.menu)}</h2>
               </div>
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={closeSidebar}
                 className="-mr-1 flex size-11 cursor-pointer items-center justify-center hover:text-accent"
-                aria-label="Close menu"
+                aria-label={t(Page_Text.closeMenu)}
               >
                 <IoMdClose className="text-2xl" />
               </button>
@@ -76,7 +81,7 @@ const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClic
                   className="px-4 py-3"
                 >
                   <a
-                    href={`/#${item.href}`}
+                    href={`${homePath}#${item.href}`}
                     onClick={() => handleNavClick(index)}
                     className={`block w-full text-lg ${
                       activeSection === index ? "font-semibold" : "text-muted hover:text-foreground"
@@ -88,7 +93,7 @@ const Sidebar = ({ activeSection, isSidebarOpen, setIsSidebarOpen, handleNavClic
                           activeSection === index ? "bg-accent" : "bg-transparent"
                         }`}
                       />
-                      {item.name}
+                      {t(item.name)}
                     </div>
                   </a>
                 </motion.li>

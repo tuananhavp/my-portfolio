@@ -54,9 +54,10 @@ html {
   }
 }
 
-/* Clears the sticky header when jumping to an anchor. Sections bring their own top padding. */
-section[id] {
-  scroll-margin-top: 4rem;
+/* Clears the sticky header (4rem and its border) when jumping to an anchor. Sections bring their own top padding. */
+section[id],
+footer[id] {
+  scroll-margin-top: calc(4rem + 1px);
 }
 
 /* Keeps a control clear of the sticky header when it gets keyboard focus. */

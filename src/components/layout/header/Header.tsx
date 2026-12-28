@@ -1,24 +1,32 @@
 "use client";
 import MenuIcon from "@/components/tiptap-icons/MenuIcon";
+import { useLocale, useText } from "@/components/layout/LocaleProvider";
 import { Header_Navigation } from "@/constants";
+import { Locale_Path } from "@/constants/locale";
+import { Page_Text } from "@/constants/text";
 import { useMotionValueEvent, useScroll } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import React, { useState, useEffect } from "react";
+import LanguageLink from "./LanguageLink";
 import Sidebar from "./Sidebar";
 
 const Header = () => {
+  const t = useText();
+  const homePath = Locale_Path[useLocale()];
   const { scrollY } = useScroll();
   const [activeSection, setActiveSection] = useState(0);
+  const [isAtFooter, setIsAtFooter] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
+    const isAtEnd = window.innerHeight + latest >= document.documentElement.scrollHeight - 2;
+
     const calculateActiveSection = () => {
       const sections = Header_Navigation.map((item) => document.getElementById(item.href)).filter(Boolean);
       if (sections.length === 0) return 0;
 
       // The last section can be too short to ever reach the header, so the end of the page always belongs to it.
-      if (window.innerHeight + latest >= document.documentElement.scrollHeight - 2) return sections.length - 1;
+      if (isAtEnd) return sections.length - 1;
 
       const headerHeight = 120;
 
@@ -40,6 +48,11 @@ const Header = () => {
 
       return activeSection;
     };
+
+    // The footer has no menu item, but the language link needs to know that the visitor is reading it.
+    const footerTop = document.getElementById("contact")?.getBoundingClientRect().top ?? Infinity;
+    setIsAtFooter(isAtEnd || footerTop < window.innerHeight / 2);
+
     const newActiveSection = calculateActiveSection();
     if (newActiveSection !== activeSection) {
       setActiveSection(newActiveSection);
@@ -71,43 +84,47 @@ const Header = () => {
     };
   }, [isSidebarOpen]);
 
+  const currentSection = isAtFooter ? "contact" : Header_Navigation[activeSection].href;
+  const languageHash = currentSection === "home" ? "" : `#${currentSection}`;
+
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line bg-background">
-        <div className="page-width flex h-16 items-center justify-between">
+        <div className="page-width flex h-16 items-center justify-between gap-4">
           <div className="text-lg font-bold">
-            <Link href="/" className="flex items-center">
+            <a href={`${homePath}#home`} className="flex items-center">
               <Image
                 src="/logo-dark.svg"
-                alt="Personal Logo for NTA"
+                alt={t(Page_Text.logo)}
                 height={40}
                 width={40}
                 className="inline-block mr-2"
               />
-            </Link>
+            </a>
           </div>
-          <nav aria-label="Main">
+          <nav aria-label={t(Page_Text.mainNavigation)} className="flex items-center gap-2 md:gap-10">
             <ul className="hidden items-center gap-10 md:flex">
               {Header_Navigation.map((item, index) => (
                 <li key={`nav-${index}`}>
                   <a
-                    href={`/#${item.href}`}
+                    href={`${homePath}#${item.href}`}
                     onClick={() => handleNavClick(index)}
                     aria-current={activeSection === index ? "true" : undefined}
                     className={`relative py-2 font-medium transition duration-200 hover:text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
                       activeSection === index ? "text-foreground after:scale-x-100" : "text-muted after:scale-x-0"
                     }`}
                   >
-                    {item.name}
+                    {t(item.name)}
                   </a>
                 </li>
               ))}
             </ul>
+            <LanguageLink hash={languageHash} />
             <button
               type="button"
               className="-mr-1.5 flex size-11 cursor-pointer items-center justify-center md:hidden"
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              aria-label="Open menu"
+              aria-label={t(Page_Text.openMenu)}
               aria-expanded={isSidebarOpen}
             >
               <MenuIcon className="size-8" />

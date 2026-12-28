@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
-import HomePageLayout from "@/components/layout/HomePageLayout";
-import { Accent_Restore_Script } from "@/constants/accent";
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
-  subsets: ["latin", "vietnamese"],
-});
+import { Site_Url } from "@/constants";
+import { Page_Text } from "@/constants/text";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(Site_Url),
   title: "Portfolio",
-  description: "A showcase of Tuan Anh's work and skills",
+  description: Page_Text.metaDescription.en,
   icons: {
     icon: "/logo-dark.svg",
     shortcut: "/logo-dark.svg",
@@ -19,24 +13,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    // suppressHydrationWarning: the accent script adds a style to <html> before React starts.
-    <html lang="en" className={plusJakartaSans.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: Accent_Restore_Script }} />
-        {/* Sections start hidden and are revealed by script. */}
-        <noscript>
-          <style>{"section > div { opacity: 1 !important; transform: none !important; }"}</style>
-        </noscript>
-      </head>
-      <body className="antialiased">
-        <HomePageLayout>{children}</HomePageLayout>
-      </body>
-    </html>
-  );
+/** Next.js needs this file, but `<html>` is rendered by SiteDocument, once per language, because its `lang` differs. */
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return children;
 }

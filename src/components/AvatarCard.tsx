@@ -1,13 +1,16 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { useText } from "@/components/layout/LocaleProvider";
 import { Avatar_Lines, Owner_Name } from "@/constants";
+import { Page_Text } from "@/constants/text";
 
 const spring = { stiffness: 150, damping: 18 };
 const range = [-0.5, 0.5];
 
 /** The 3D avatar. It tilts towards the mouse, and each click makes it hop and say its next line. */
 const AvatarCard = () => {
+  const t = useText();
   // 0 = silent, otherwise the number of the line being said.
   const [step, setStep] = useState(0);
   const line = step > 0 ? Avatar_Lines[step - 1] : undefined;
@@ -70,7 +73,7 @@ const AvatarCard = () => {
           <motion.div animate={hop} style={{ x: shiftX }} className="absolute inset-0">
             <Image
               src="/avatar.png"
-              alt={`3D avatar of ${Owner_Name}`}
+              alt={`${t(Page_Text.avatarAlt)} ${Owner_Name}`}
               width={750}
               height={1250}
               priority
@@ -86,10 +89,10 @@ const AvatarCard = () => {
             className="absolute inset-x-0 bottom-0 top-14 rounded-[2.5rem] outline-offset-4 outline-accent group-focus-visible:outline-2 sm:top-20"
           />
           {line ? (
-            <span className="sr-only">{isLastLine ? "Close chat" : "Next message"}</span>
+            <span className="sr-only">{t(isLastLine ? Page_Text.closeChat : Page_Text.nextMessage)}</span>
           ) : (
             <span className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-background px-5 py-2.5 font-semibold transition duration-200 group-hover:text-accent">
-              Say hi
+              {t(Page_Text.sayHi)}
             </span>
           )}
         </button>
@@ -105,7 +108,7 @@ const AvatarCard = () => {
               transition={{ duration: 0.2 }}
               className="flex min-h-32 scroll-mb-4 flex-col justify-between gap-3 rounded-3xl bg-background p-5"
             >
-              <p className="leading-relaxed">{line.text}</p>
+              <p className="leading-relaxed">{t(line.text)}</p>
               <div className="flex items-center justify-between text-sm font-semibold">
                 {line.link && (
                   // The pseudo-element enlarges the tap area: a near miss would hit the button behind and close the chat.
@@ -113,12 +116,12 @@ const AvatarCard = () => {
                     href={line.link.href}
                     className="pointer-events-auto relative text-accent underline underline-offset-4 after:absolute after:-inset-3"
                   >
-                    {line.link.label}
+                    {t(line.link.label)}
                   </a>
                 )}
                 {/* Shows what a click does; the button above already says it to screen readers. */}
                 <span aria-hidden="true" className="ml-auto text-muted">
-                  {isLastLine ? "Close" : "Next"}
+                  {t(isLastLine ? Page_Text.close : Page_Text.next)}
                 </span>
               </div>
             </motion.div>

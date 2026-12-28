@@ -12,7 +12,9 @@ const HomePageLayout = ({
     <MotionProvider>
       <Header />
       <main>{children}</main>
-      <Footer />
+      {/* The year comes from here because this runs on the server only. The pages are built in advance: a year worked out in
+          the browser would differ from the built one after New Year, and React would throw the whole page away. */}
+      <Footer year={new Date().getFullYear()} />
     </MotionProvider>
   );
 };
