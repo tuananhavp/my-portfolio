@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Preahvihear } from "next/font/google";
-import "./globals.css";
-import HomePageLayout from "@/components/layout/HomePageLayout";
-
-const preahvihear = Preahvihear({
-  weight: "400",
-  variable: "--font-preahvihear",
-  subsets: ["latin"],
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
-});
+import { Site_Url } from "@/constants";
+import { Page_Text } from "@/constants/text";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(Site_Url),
   title: "Portfolio",
-  description: "A showcase of Tuan Anh's work and skills",
+  description: Page_Text.metaDescription.en,
   icons: {
     icon: "/logo-dark.svg",
     shortcut: "/logo-dark.svg",
@@ -24,16 +13,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className={`${preahvihear.variable} ${plusJakartaSans.variable} antialiased`}>
-        <HomePageLayout>{children}</HomePageLayout>
-      </body>
-    </html>
-  );
+/** Next.js needs this file, but `<html>` is rendered by SiteDocument, once per language, because its `lang` differs. */
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return children;
 }

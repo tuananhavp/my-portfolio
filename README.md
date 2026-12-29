@@ -20,7 +20,7 @@ I'm seeking to join a cross-functional team passionate about improving lives thr
 
 ### Beyond Coding
 
-When I'm not immersed in code, I enjoy exploring new technologies, contributing to open-source projects, and connecting with the developer community. I'm also passionate about [your hobbies or interests outside of tech].
+When I'm not immersed in code, I enjoy exploring new technologies, contributing to open-source projects, and connecting with the developer community.
 
 ## 🚀 Portfolio Highlights
 

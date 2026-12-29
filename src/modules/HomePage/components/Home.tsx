@@ -1,54 +1,53 @@
-import PrimaryButton from "@/components/PrimaryButton";
 import React from "react";
-import { FaArrowRight } from "react-icons/fa";
-import { motion, Variants } from "motion/react";
-import Link from "next/link";
+import { FaArrowRight, FaDownload } from "react-icons/fa";
+import AccentPicker from "@/components/AccentPicker";
+import AvatarCard from "@/components/AvatarCard";
+import ButtonLink from "@/components/ButtonLink";
+import IconNavigation from "@/components/IconNavigation";
+import { useText } from "@/components/layout/LocaleProvider";
+import { Icon_Navigation, Owner_Name, Resume_Href } from "@/constants";
+import { Page_Text } from "@/constants/text";
 
 const Home = () => {
-  const variants: Variants = {
-    offscrren: { opacity: 0, y: -50 },
-    onscreen: { opacity: 1, y: 0, transition: { type: "spring", bounce: 0.4, duration: 0.8 } },
-  };
+  const t = useText();
+
   return (
-    <>
-      <section id="home" className="py-10 min-h-screen ">
-        <motion.div
-          className="container mx-auto px-4"
-          variants={variants}
-          initial="offscrren"
-          whileInView={"onscreen"}
-          viewport={{ amount: 0.3 }}
-        >
-          {/* Title */}
-          <div className="flex flex-col">
-            <h2 className="md:text-7xl lg:text-9xl text-5xl font-bold mb-6">Ngo Tuan Anh</h2>
-            <h2 className="lg:text-7xl md:text-5xl text-3xl font-bold mb-6 pt-4">Web Developer</h2>
+    <section id="home" className="pb-14 pt-10 md:pb-20 md:pt-16">
+      {/* Animated with CSS, not script, so the first screen never has to wait for JavaScript. */}
+      <div className="page-width grid items-center gap-14 motion-safe:animate-rise lg:grid-cols-[1fr_auto] lg:gap-16">
+        <div>
+          <h1 className="text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl xl:text-[5.5rem]">{Owner_Name}</h1>
+          <p className="mt-4 text-2xl font-semibold text-accent sm:text-3xl">{t(Page_Text.jobTitle)}</p>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">{t(Page_Text.intro)}</p>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            <ButtonLink href="#project">
+              {t(Page_Text.viewWork)}
+              <FaArrowRight className="text-sm" aria-hidden="true" />
+            </ButtonLink>
+            {Resume_Href && (
+              <ButtonLink href={Resume_Href} target="_blank" variant="secondary">
+                {t(Page_Text.downloadCv)}
+                <FaDownload className="text-sm" aria-hidden="true" />
+              </ButtonLink>
+            )}
           </div>
-          {/* Text */}
-          <div className="md:w-5/6 w-full flex flex-col lg:flex-row items-start mt-8 space-y-6 lg:space-y-0 lg:space-x-8 ">
-            <div className="flex flex-col items-start gap-8 mt-8 border-l border-gray-300 p-4 rounded-lg">
-              <p className="lg:text-lg text-base text-gray-700">
-                I&apos;m a Front-End Developer specializing in building fast, accessible, and responsive web
-                applications using ReactJS and Next.js. I&apos;m passionate about crafting user-centered digital
-                experiences with clean, maintainable code.
-              </p>
-              <p className="lg:text-lg text-base text-gray-700  mt-8 md:mt-0">
-                In my free time, I like to explore new technologies, contribute to open-source projects, and share my
-                knowledge with the community.
-              </p>
-              <PrimaryButton>
-                <div className="flex items-center gap-2">
-                  <Link href={"#project"}>
-                    <span>View My Work</span>
-                  </Link>
-                  <FaArrowRight className="lg:text-base text-xs" />
-                </div>
-              </PrimaryButton>
-            </div>
+
+          <div className="-ml-2.5 mt-6 flex">
+            {Icon_Navigation.map((item) => (
+              <IconNavigation key={item.name} item={item} />
+            ))}
           </div>
-        </motion.div>
-      </section>
-    </>
+        </div>
+
+        <div className="mx-auto w-full max-w-[22rem] sm:max-w-[27rem] lg:w-[27rem]">
+          <AvatarCard />
+          <div className="mt-4">
+            <AccentPicker />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 
